@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>AZ Office Automation Pro</title>
+<meta name="theme-color" content="#020617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AZ Pro">
+<link rel="manifest" id="manifest-placeholder">
+<script>
+// Inline manifest for PWA
+const manifest = {
+  name: "AZ Office Automation Pro",
+  short_name: "AZ Pro",
+  description: "Sales CRM & Service Management for A Z Office Automation",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#020617",
+  theme_color: "#0ea5e9",
+  orientation: "portrait",
+  icons: [
+    { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='20' fill='%230ea5e9'/><text x='96' y='130' font-size='100' text-anchor='middle' fill='white'>📠</text></svg>", sizes: "192x192", type: "image/svg+xml" },
+    { src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='50' fill='%230ea5e9'/><text x='256' y='340' font-size='280' text-anchor='middle' fill='white'>📠</text></svg>", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifest)], {type: 'application/json'});
+document.getElementById('manifest-placeholder').href = URL.createObjectURL(blob);
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #020617;
+  --surface: #0f172a;
+  --surface2: #1e293b;
+  --border: rgba(255,255,255,0.07);
+  --accent: #0ea5e9;
+  --accent2: #38bdf8;
+  --glow: rgba(14,165,233,0.25);
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --muted2: #94a3b8;
+  --hot: #f43f5e;
+  --warm: #f59e0b;
+  --cold: #475569;
+  --success: #10b981;
+  --danger: #ef4444;
+  --won: #22c55e;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  padding: 0 0 90px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: rgba(15,23,42,0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  background: linear-gradient(90deg, #fff 0%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.3px;
+}
+.header-actions { display: flex; gap: 10px; }
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; cursor: pointer;
+}
+
+/* ─── SEARCH BAR ─── */
+.search-wrap {
+  padding: 12px 16px 4px;
+  position: sticky;
+  top: 67px;
+  z-index: 90;
+  background: var(--bg);
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  gap: 10px;
+}
+.search-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+  flex: 1;
+  font-family: 'DM Sans', sans-serif;
+}
+.search-box input::placeholder { color: var(--muted); }
+
+/* ─── FILTER CHIPS ─── */
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filter-chips::-webkit-scrollbar { display: none; }
+.chip {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  color: var(--muted2);
+  background: var(--surface);
+  transition: 0.2s;
+}
+.chip.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+/* ─── NAV BAR ─── */
+.nav-bar {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  background: rgba(15,23,42,0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 5px;
+  border-radius: 26px;
+  border: 1px solid var(--border);
+  z-index: 100;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+}
+.nav-item {
+  color: var(--muted);
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+  transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 4px 0;
+  border-radius: 12px;
+}
+.nav-item.active {
+  color: var(--accent);
+  background: rgba(14,165,233,0.1);
+  transform: translateY(-3px);
+}
+.nav-item .ni { display: block; font-size: 21px; margin-bottom: 3px; }
+
+/* ─── PAGES ─── */
+.page { padding: 10px 14px 0; display: none; animation: fadeUp 0.3s ease; }
+.page.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--border);
+}
+.card-glass {
+  background: rgba(15,23,42,0.6);
+  border: 1px solid rgba(14,165,233,0.15);
+  backdrop-filter: blur(12px);
+}
+
+/* ─── STATS GRID ─── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px 10px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: -20px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  opacity: 0.12;
+  filter: blur(15px);
+}
+.stat-card.s-blue::before { background: var(--accent); }
+.stat-card.s-red::before { background: var(--hot); }
+.stat-card.s-green::before { background: var(--success); }
+.stat-card.s-amber::before { background: var(--warm); }
+.stat-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-label { font-size: 9px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.5px; }
+
+/* ─── SECTION TITLE ─── */
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 16px 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sec-title span { font-size: 11px; color: var(--accent); cursor: pointer; font-family: 'DM Sans',sans-serif; font-weight: 500; }
+
+/* ─── TARGET PROGRESS ─── */
+.target-wrap { margin-bottom: 14px; }
+.target-bar-bg {
+  height: 8px;
+  background: var(--surface2);
+  border-radius: 10px;
+  margin: 8px 0 4px;
+  overflow: hidden;
+}
+.target-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  transition: width 0.8s ease;
+}
+.target-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted2); }
+
+/* ─── LEAD ITEMS ─── */
+.lead-item {
+  background: var(--surface);
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 11px;
+  border: 1px solid var(--border);
+  border-left: 4px solid transparent;
+  position: relative;
+  transition: 0.3s;
+}
+.lead-item.overdue { border-left-color: var(--danger); background: linear-gradient(135deg, rgba(239,68,68,0.05), var(--surface)); }
+.lead-item.hot-overdue { border-left-color: var(--hot); background: linear-gradient(135deg, rgba(244,63,94,0.08), var(--surface)); animation: pulse 2s infinite; }
+.lead-item.won { border-left-color: var(--won); opacity: 0.7; }
+.lead-item.lost { border-left-color: var(--muted); opacity: 0.5; }
+
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(244,63,94,0); }
+  50% { box-shadow: 0 0 0 8px rgba(244,63,94,0.15); }
+}
+
+.li-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.li-name { font-family: 'Syne',sans-serif; font-weight: 700; font-size: 15px; }
+.li-detail { font-size: 12px; color: var(--muted2); line-height: 1.9; }
+.li-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+
+/* ─── BADGES ─── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+.b-hot { background: linear-gradient(45deg,#ff4560,var(--hot)); color: #fff; }
+.b-warm { background: linear-gradient(45deg,#f59e0b,#fbbf24); color: #000; }
+.b-cold { background: var(--surface2); color: var(--muted2); border: 1px solid var(--border); }
+.b-won { background: rgba(34,197,94,0.15); color: var(--won); border: 1px solid rgba(34,197,94,0.3); }
+.b-lost { background: rgba(100,116,139,0.15); color: var(--muted); border: 1px solid var(--border); }
+
+.tag {
+  display: inline-block;
+  background: var(--surface2);
+  color: var(--muted2);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  margin: 1px 2px 1px 0;
+}
+
+/* ─── ACTION BUTTONS ─── */
+.btn {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+  font-family: 'DM Sans',sans-serif;
+  letter-spacing: 0.2px;
+}
+.btn:active { transform: scale(0.95); }
+.btn-call { background: rgba(16,185,129,0.15); color: var(--success); border: 1px solid rgba(16,185,129,0.3); }
+.btn-wa { background: rgba(37,211,102,0.12); color: #25D366; border: 1px solid rgba(37,211,102,0.3); }
+.btn-update { background: rgba(14,165,233,0.12); color: var(--accent2); border: 1px solid rgba(14,165,233,0.25); }
+.btn-del { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+.btn-won { background: rgba(34,197,94,0.12); color: var(--won); border: 1px solid rgba(34,197,94,0.25); font-size: 10px; }
+.btn-primary { background: var(--accent); color: #000; font-weight: 700; width: 100%; padding: 15px; font-size: 15px; }
+.btn-success { background: var(--success); color: #fff; font-weight: 700; width: 100%; padding: 15px; font-size: 15px; }
+.btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); width: 100%; padding: 13px; font-size: 14px; }
+
+/* ─── FORMS ─── */
+.form-group { margin-bottom: 16px; }
+.form-label { display: block; font-size: 11px; color: var(--muted2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 7px; font-weight: 600; }
+.form-input, .form-select, .form-textarea {
+  width: 100%;
+  background: rgba(2,6,23,0.8);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 13px;
+  padding: 13px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: 'DM Sans',sans-serif;
+  transition: 0.2s;
+  -webkit-appearance: none;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--glow);
+}
+.form-textarea { resize: vertical; min-height: 80px; }
+
+/* ─── DATE SHORTCUTS ─── */
+.date-shortcuts { display: grid; grid-template-columns: repeat(3,1fr); gap: 7px; margin-bottom: 10px; }
+.ds-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 9px 5px;
+  border-radius: 10px;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s;
+  font-family: 'DM Sans',sans-serif;
+}
+.ds-btn:active { background: var(--accent); color: #000; }
+
+/* ─── FAB ─── */
+.fab {
+  position: fixed;
+  bottom: 82px;
+  right: 16px;
+  width: 56px; height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent), #0284c7);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  box-shadow: 0 8px 25px rgba(14,165,233,0.4);
+  cursor: pointer;
+  z-index: 90;
+  transition: 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  border: none;
+  font-weight: 300;
+}
+.fab:active { transform: scale(0.88); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(2,6,23,0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 200;
+}
+.modal-overlay.open { display: flex; animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity:0; } to { opacity:1; } }
+.modal-sheet {
+  background: var(--surface);
+  width: 100%;
+  max-width: 600px;
+  max-height: 90vh;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px;
+  overflow-y: auto;
+  animation: sheetUp 0.35s cubic-bezier(0.34,1.2,0.64,1);
+  border: 1px solid var(--border);
+  border-bottom: none;
+}
+@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-title {
+  font-family: 'Syne',sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-close {
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: var(--surface2);
+  border: none;
+  color: var(--muted2);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── SERVICE ITEMS ─── */
+.svc-item {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+.svc-item.done { border-left-color: var(--success); opacity: 0.6; }
+
+/* ─── CATALOG ─── */
+.cat-item {
+  display: flex; gap: 14px; align-items: center;
+  background: var(--surface2);
+  border-radius: 16px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+}
+.cat-emoji { font-size: 28px; min-width: 48px; text-align: center; }
+.cat-info { flex: 1; }
+.cat-name { font-weight: 700; font-size: 14px; margin-bottom: 3px; }
+.cat-feat { font-size: 11px; color: var(--muted2); line-height: 1.5; }
+.cat-price { font-size: 15px; color: var(--accent); font-weight: 700; margin-top: 4px; }
+
+/* ─── ANALYTICS ─── */
+.chart-bar-wrap { margin-bottom: 12px; }
+.chart-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted2); margin-bottom: 5px; }
+.chart-bar-bg { background: var(--surface2); border-radius: 6px; height: 10px; overflow: hidden; }
+.chart-bar-fill { height: 100%; border-radius: 6px; transition: width 0.8s ease; }
+
+/* ─── MINI CHARTS (canvas) ─── */
+canvas { display: block; width: 100%; }
+
+/* ─── QUOTE SECTION ─── */
+.quote-section { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 16px; }
+
+/* ─── TOAST ─── */
+.toast {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--surface2);
+  color: var(--text);
+  padding: 12px 22px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 500;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── ANALYTICS PAGE ─── */
+.analytics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.analytics-mini {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+}
+.analytics-mini .val { font-family: 'Syne',sans-serif; font-size: 22px; font-weight: 800; }
+.analytics-mini .lbl { font-size: 10px; color: var(--muted2); text-transform: uppercase; margin-top: 3px; letter-spacing: 0.4px; }
+
+/* ─── TARGET INPUT ─── */
+.target-input-row { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; }
+.target-input-row .form-input { flex: 1; }
+.target-input-row .btn { padding: 13px 18px; font-size: 13px; background: var(--accent); color: #000; font-weight: 700; border-radius: 12px; white-space: nowrap; }
+
+/* ─── EMPTY STATE ─── */
+.empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+.empty .emo { font-size: 40px; margin-bottom: 10px; }
+.empty p { font-size: 13px; line-height: 1.6; }
+
+/* ─── EXPORT BUTTONS ─── */
+.export-row { display: flex; gap: 10px; margin-bottom: 14px; }
+.export-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  background: var(--surface2);
+  color: var(--text);
+  text-align: center;
+  transition: 0.2s;
+  font-family: 'DM Sans',sans-serif;
+}
+.export-btn:active { transform: scale(0.96); }
+
+/* ─── BULK WA ─── */
+.wa-check-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.wa-check-row:last-child { border-bottom: none; }
+input[type="checkbox"] {
+  width: 18px; height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ─── REMINDER DOT ─── */
+.reminder-dot {
+  position: absolute;
+  top: 14px; right: 14px;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 6px var(--hot);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 3px; }
+
+/* ─── HIDDEN ─── */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">A Z OFFICE AUTOMATION</div>
+  <div class="header-actions">
+    <div class="icon-btn" onclick="toggleSearch()" id="search-toggle-btn" title="Search">🔍</div>
+    <div class="icon-btn" onclick="exportCSV()" title="Export CSV">📤</div>
+  </div>
+</header>
+
+<!-- Global Search Bar -->
+<div class="search-wrap hidden" id="search-bar">
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="global-search" placeholder="Search leads, customers..." oninput="handleSearch(this.value)">
+    <span onclick="closeSearch()" style="cursor:pointer;color:var(--muted)">✕</span>
+  </div>
+</div>
+
+<div id="search-results" class="hidden" style="padding:8px 14px 0">
+  <div class="sec-title">Search Results <span onclick="closeSearch()">Clear</span></div>
+  <div id="search-results-list"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- FAB -->
+<button class="fab" onclick="openModal('modal-lead')" id="fab">＋</button>
+
+<!-- ═══════════════════════════════════ PAGES ═══════════════════════════════════ -->
+
+<!-- DASHBOARD -->
+<div id="page-dashboard" class="page active">
+  <div class="stats-grid">
+    <div class="stat-card s-blue">
+      <div class="stat-val" id="s-total" style="color:var(--accent)">0</div>
+      <div class="stat-label">Pipeline</div>
+    </div>
+    <div class="stat-card s-red">
+      <div class="stat-val" id="s-hot" style="color:var(--hot)">0</div>
+      <div class="stat-label">HOT Leads</div>
+    </div>
+    <div class="stat-card s-green">
+      <div class="stat-val" id="s-won" style="color:var(--won)">0</div>
+      <div class="stat-label">Won</div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card s-amber">
+      <div class="stat-val" id="s-today" style="color:var(--warm)">0</div>
+      <div class="stat-label">Due Today</div>
+    </div>
+    <div class="stat-card s-red">
+      <div class="stat-val" id="s-overdue" style="color:var(--danger)">0</div>
+      <div class="stat-label">Overdue</div>
+    </div>
+    <div class="stat-card s-blue">
+      <div class="stat-val" id="s-value" style="color:var(--accent);font-size:18px">₹0</div>
+      <div class="stat-label">Pipeline ₹</div>
+    </div>
+  </div>
+
+  <!-- Sales Target -->
+  <div class="card target-wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px">📈 Monthly Target</div>
+      <div style="font-size:11px;color:var(--accent);cursor:pointer" onclick="openModal('modal-target')">Set Target</div>
+    </div>
+    <div class="target-bar-bg">
+      <div class="target-bar-fill" id="target-fill" style="width:0%"></div>
+    </div>
+    <div class="target-labels">
+      <span id="target-won-amt">₹0 Won</span>
+      <span id="target-pct">0%</span>
+      <span id="target-goal">Goal: ₹0</span>
+    </div>
+  </div>
+
+  <!-- Today's agenda -->
+  <div class="sec-title">📅 Today's Priority Actions <span id="agenda-count"></span></div>
+  <div id="agenda-list"></div>
+
+  <!-- Overdue -->
+  <div class="sec-title" id="overdue-title" style="color:var(--danger)"></div>
+  <div id="overdue-list"></div>
+</div>
+
+<!-- PIPELINE -->
+<div id="page-leads" class="page">
+  <div class="filter-chips">
+    <div class="chip active" data-filter="all" onclick="setFilter('all',this)">All</div>
+    <div class="chip" data-filter="HOT" onclick="setFilter('HOT',this)">🔴 HOT</div>
+    <div class="chip" data-filter="WARM" onclick="setFilter('WARM',this)">🟡 WARM</div>
+    <div class="chip" data-filter="COLD" onclick="setFilter('COLD',this)">⚪ COLD</div>
+    <div class="chip" data-filter="WON" onclick="setFilter('WON',this)">✅ WON</div>
+    <div class="chip" data-filter="overdue" onclick="setFilter('overdue',this)">⚠️ Overdue</div>
+  </div>
+  <div id="leads-list"></div>
+</div>
+
+<!-- QUOTES -->
+<div id="page-quotes" class="page">
+  <div class="card">
+    <div class="form-group">
+      <div class="form-label">Customer</div>
+      <select id="q-cust" class="form-select"></select>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Machine Model</div>
+      <input type="text" id="q-model" class="form-input" placeholder="e.g. Canon iR 2520">
+    </div>
+    <div class="form-group">
+      <div class="form-label">Specifications</div>
+      <textarea id="q-desc" class="form-textarea" placeholder="Machine specs, features..."></textarea>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group">
+        <div class="form-label">Base Price (₹)</div>
+        <input type="number" id="q-price" class="form-input" placeholder="75000" oninput="calcQuoteLive()">
+      </div>
+      <div class="form-group">
+        <div class="form-label">GST %</div>
+        <select id="q-gst" class="form-select" onchange="calcQuoteLive()">
+          <option value="18">18%</option>
+          <option value="12">12%</option>
+          <option value="5">5%</option>
+          <option value="0">0%</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Discount (₹)</div>
+      <input type="number" id="q-discount" class="form-input" placeholder="0" value="0" oninput="calcQuoteLive()">
+    </div>
+    <div class="card-glass" style="border-radius:14px;padding:14px;margin-bottom:14px" id="quote-preview-box">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted2)">Base Price</span><span id="qp-base">₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted2)">Discount</span><span id="qp-disc" style="color:var(--success)">-₹0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px"><span style="color:var(--muted2)">GST</span><span id="qp-gst">+₹0</span></div>
+      <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:5px;display:flex;justify-content:space-between"><span style="font-weight:700">Grand Total</span><span id="qp-total" style="color:var(--accent);font-weight:800;font-size:17px">₹0</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button class="btn btn-primary" onclick="generateQuote()" style="font-size:13px;padding:13px">📄 Print Quote</button>
+      <button class="btn btn-success" onclick="generateWhatsAppQuote()" style="font-size:13px;padding:13px">💬 WA Quote</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<div id="page-catalog" class="page">
+  <div class="sec-title">📦 Product Catalog <span onclick="openModal('modal-add-product')">+ Add</span></div>
+  <div id="catalog-list"></div>
+</div>
+
+<!-- SERVICE -->
+<div id="page-service" class="page">
+  <div class="sec-title">🔧 Service Calls <span onclick="openModal('modal-service')">+ New</span></div>
+  <div class="stats-grid">
+    <div class="stat-card s-blue">
+      <div class="stat-val" id="svc-open" style="color:var(--accent)">0</div>
+      <div class="stat-label">Open</div>
+    </div>
+    <div class="stat-card s-green">
+      <div class="stat-val" id="svc-done" style="color:var(--success)">0</div>
+      <div class="stat-label">Resolved</div>
+    </div>
+    <div class="stat-card s-red">
+      <div class="stat-val" id="svc-today" style="color:var(--warm)">0</div>
+      <div class="stat-label">Today</div>
+    </div>
+  </div>
+  <div id="service-list"></div>
+</div>
+
+<!-- ANALYTICS -->
+<div id="page-analytics" class="page">
+  <div class="sec-title">📊 Sales Analytics</div>
+
+  <div class="analytics-grid">
+    <div class="analytics-mini">
+      <div class="val" id="an-pipeline" style="color:var(--accent)">0</div>
+      <div class="lbl">Pipeline</div>
+    </div>
+    <div class="analytics-mini">
+      <div class="val" id="an-won" style="color:var(--won)">0</div>
+      <div class="lbl">Won</div>
+    </div>
+    <div class="analytics-mini">
+      <div class="val" id="an-conversion">0%</div>
+      <div class="lbl">Conv. Rate</div>
+    </div>
+    <div class="analytics-mini">
+      <div class="val" id="an-avg" style="color:var(--warm)">₹0</div>
+      <div class="lbl">Avg Deal</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" style="margin-top:0">Priority Distribution</div>
+    <div id="priority-chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" style="margin-top:0">Top Locations</div>
+    <div id="location-chart"></div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title" style="margin-top:0">📤 Export Data</div>
+    <div class="export-row">
+      <button class="export-btn" onclick="exportCSV()">📊 Export CSV</button>
+      <button class="export-btn" onclick="exportLeadsText()">📝 Text Report</button>
+    </div>
+    <div class="export-row">
+      <button class="export-btn" onclick="openModal('modal-bulk-wa')">📱 Bulk WhatsApp</button>
+      <button class="export-btn" onclick="backupData()">💾 Backup Data</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ NAV BAR ═══════════════════ -->
+<nav class="nav-bar">
+  <div class="nav-item active" onclick="showPage('dashboard',this)"><span class="ni">🏠</span>Dash</div>
+  <div class="nav-item" onclick="showPage('leads',this)"><span class="ni">🎯</span>Pipeline</div>
+  <div class="nav-item" onclick="showPage('quotes',this)"><span class="ni">📑</span>Quotes</div>
+  <div class="nav-item" onclick="showPage('catalog',this)"><span class="ni">📦</span>Catalog</div>
+  <div class="nav-item" onclick="showPage('service',this)"><span class="ni">🔧</span>Service</div>
+  <div class="nav-item" onclick="showPage('analytics',this)"><span class="ni">📊</span>Analytics</div>
+</nav>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- ADD LEAD MODAL -->
+<div class="modal-overlay" id="modal-lead">
+  <div class="modal-sheet">
+    <div class="modal-title">Capture New Lead <button class="modal-close" onclick="closeModal('modal-lead')">✕</button></div>
+    <div class="form-group"><div class="form-label">Client Name *</div><input type="text" id="l-name" class="form-input" placeholder="Customer / Company name"></div>
+    <div class="form-group"><div class="form-label">Phone *</div><input type="tel" id="l-phone" class="form-input" placeholder="9876543210"></div>
+    <div class="form-group"><div class="form-label">Location</div><input type="text" id="l-place" class="form-input" placeholder="Area / City"></div>
+    <div class="form-group"><div class="form-label">Budget (₹)</div><input type="number" id="l-budget" class="form-input" placeholder="e.g. 75000" oninput="previewScore()"></div>
+    <div class="form-group">
+      <div class="form-label">Urgency</div>
+      <select id="l-urgency" class="form-select" onchange="previewScore()">
+        <option value="immediate">🔴 Immediate – Need now</option>
+        <option value="1week">🟡 Within 1 Week</option>
+        <option value="exploring">⚪ Just Exploring</option>
+      </select>
+    </div>
+    <div id="score-preview" style="text-align:center;padding:8px;border-radius:10px;background:var(--surface2);margin-bottom:14px;font-size:13px">Predicted Score: —</div>
+    <div class="form-group">
+      <div class="form-label">Machine Interest</div>
+      <input type="text" id="l-machine" class="form-input" placeholder="Canon iR, Ricoh, etc.">
+    </div>
+    <div class="form-group">
+      <div class="form-label">Follow-up Date</div>
+      <div class="date-shortcuts">
+        <button class="ds-btn" onclick="qd(0)">Today</button>
+        <button class="ds-btn" onclick="qd(1)">Tomorrow</button>
+        <button class="ds-btn" onclick="qd(3)">3 Days</button>
+        <button class="ds-btn" onclick="qd(7)">1 Week</button>
+        <button class="ds-btn" onclick="qd(15)">15 Days</button>
+        <button class="ds-btn" onclick="qd(30)">1 Month</button>
+      </div>
+      <input type="date" id="l-follow" class="form-input">
+    </div>
+    <div class="form-group"><div class="form-label">Tags (comma separated)</div><input type="text" id="l-tags" class="form-input" placeholder="Corporate, Govt, Urgent..."></div>
+    <div class="form-group"><div class="form-label">Notes</div><textarea id="l-notes" class="form-textarea" placeholder="Key points..."></textarea></div>
+    <button class="btn btn-success" onclick="addLead()" style="margin-bottom:10px">✅ Save Lead</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-lead')">Cancel</button>
+  </div>
+</div>
+
+<!-- UPDATE MODAL -->
+<div class="modal-overlay" id="modal-update">
+  <div class="modal-sheet">
+    <div class="modal-title">Update Lead <button class="modal-close" onclick="closeModal('modal-update')">✕</button></div>
+    <div class="form-group">
+      <div class="form-label">Call Outcome</div>
+      <select id="upd-outcome" class="form-select">
+        <option value="Interested">✅ Interested – Follow up</option>
+        <option value="Call Back Later">📞 Call Back Later</option>
+        <option value="Demo Requested">📺 Demo Requested</option>
+        <option value="Quote Requested">📑 Quote Requested</option>
+        <option value="Budget Issues">💰 Budget Issues</option>
+        <option value="Not Interested">🚫 Not Interested</option>
+        <option value="Wrong Number">❌ Wrong Number</option>
+      </select>
+    </div>
+    <div class="form-group"><div class="form-label">Note</div><textarea id="upd-note" class="form-textarea" placeholder="What was discussed?"></textarea></div>
+    <div class="form-group">
+      <div class="form-label">Reschedule</div>
+      <div class="date-shortcuts">
+        <button class="ds-btn" onclick="qdu(0)">Today</button>
+        <button class="ds-btn" onclick="qdu(1)">Tomorrow</button>
+        <button class="ds-btn" onclick="qdu(3)">3 Days</button>
+        <button class="ds-btn" onclick="qdu(7)">1 Week</button>
+        <button class="ds-btn" onclick="qdu(15)">15 Days</button>
+        <button class="ds-btn" onclick="qdu(30)">1 Month</button>
+      </div>
+      <input type="date" id="upd-follow" class="form-input">
+    </div>
+    <div class="form-group">
+      <div class="form-label">Change Status</div>
+      <select id="upd-status" class="form-select">
+        <option value="OPEN">🔵 Open</option>
+        <option value="WON">✅ WON – Closed Deal</option>
+        <option value="LOST">❌ Lost</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="confirmUpdate()" style="margin-bottom:10px">💾 Save Update</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-update')">Cancel</button>
+  </div>
+</div>
+
+<!-- WA MESSAGE MODAL -->
+<div class="modal-overlay" id="modal-wa">
+  <div class="modal-sheet">
+    <div class="modal-title">WhatsApp Message <button class="modal-close" onclick="closeModal('modal-wa')">✕</button></div>
+    <div id="wa-templates"></div>
+    <div class="form-group"><div class="form-label">Custom Message</div><textarea id="wa-custom" class="form-textarea" placeholder="Type your own message..." rows="4"></textarea></div>
+    <button class="btn btn-success" onclick="sendWhatsApp()" style="margin-bottom:10px">💬 Open WhatsApp</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-wa')">Cancel</button>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="modal-overlay" id="modal-service">
+  <div class="modal-sheet">
+    <div class="modal-title">New Service Call <button class="modal-close" onclick="closeModal('modal-service')">✕</button></div>
+    <div class="form-group"><div class="form-label">Customer Name</div><input type="text" id="svc-cust" class="form-input" placeholder="Customer name"></div>
+    <div class="form-group"><div class="form-label">Machine Model</div><input type="text" id="svc-machine" class="form-input" placeholder="Canon iR 2520"></div>
+    <div class="form-group"><div class="form-label">Issue</div><textarea id="svc-issue" class="form-textarea" placeholder="Describe the problem..."></textarea></div>
+    <div class="form-group"><div class="form-label">Date</div><input type="date" id="svc-date" class="form-input"></div>
+    <div class="form-group"><div class="form-label">Priority</div>
+      <select id="svc-priority" class="form-select">
+        <option value="urgent">🔴 Urgent</option>
+        <option value="normal">🟡 Normal</option>
+        <option value="low">⚪ Low</option>
+      </select>
+    </div>
+    <button class="btn btn-success" onclick="addService()" style="margin-bottom:10px">✅ Log Service Call</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-service')">Cancel</button>
+  </div>
+</div>
+
+<!-- TARGET MODAL -->
+<div class="modal-overlay" id="modal-target">
+  <div class="modal-sheet">
+    <div class="modal-title">Set Monthly Target <button class="modal-close" onclick="closeModal('modal-target')">✕</button></div>
+    <div class="form-group"><div class="form-label">Monthly Sales Target (₹)</div><input type="number" id="target-input" class="form-input" placeholder="e.g. 500000"></div>
+    <button class="btn btn-primary" onclick="saveTarget()" style="margin-bottom:10px">✅ Set Target</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-target')">Cancel</button>
+  </div>
+</div>
+
+<!-- BULK WA MODAL -->
+<div class="modal-overlay" id="modal-bulk-wa">
+  <div class="modal-sheet">
+    <div class="modal-title">📱 Bulk WhatsApp <button class="modal-close" onclick="closeModal('modal-bulk-wa')">✕</button></div>
+    <div class="form-group">
+      <div class="form-label">Select Leads</div>
+      <div id="bulk-wa-list"></div>
+    </div>
+    <div class="form-group">
+      <div class="form-label">Message Template</div>
+      <select id="bulk-template" class="form-select" onchange="updateBulkPreview()">
+        <option value="0">🔥 Warm Offer</option>
+        <option value="1">💰 AMC Plan</option>
+        <option value="2">😊 Gentle Reminder</option>
+        <option value="3">📑 New Arrivals</option>
+      </select>
+    </div>
+    <div class="form-group"><div class="form-label">Message Preview</div><textarea id="bulk-preview" class="form-textarea" rows="4" readonly></textarea></div>
+    <button class="btn btn-success" onclick="startBulkWA()" style="margin-bottom:10px">🚀 Send to Selected</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-bulk-wa')">Cancel</button>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-overlay" id="modal-add-product">
+  <div class="modal-sheet">
+    <div class="modal-title">Add Product <button class="modal-close" onclick="closeModal('modal-add-product')">✕</button></div>
+    <div class="form-group"><div class="form-label">Product Name</div><input type="text" id="p-name" class="form-input" placeholder="Canon iR 2525i"></div>
+    <div class="form-group"><div class="form-label">Price (₹)</div><input type="text" id="p-price" class="form-input" placeholder="85,000"></div>
+    <div class="form-group"><div class="form-label">Features</div><textarea id="p-feat" class="form-textarea" placeholder="Speed, duplex, network..."></textarea></div>
+    <div class="form-group"><div class="form-label">Emoji Icon</div><input type="text" id="p-emoji" class="form-input" placeholder="📠" value="📠" maxlength="2"></div>
+    <button class="btn btn-success" onclick="addProduct()" style="margin-bottom:10px">✅ Add Product</button>
+    <button class="btn btn-outline" onclick="closeModal('modal-add-product')">Cancel</button>
+  </div>
+</div>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+// ─── DATA ───────────────────────────────────────────
+let DATA = {
+  leads: [],
+  services: [],
+  catalog: [
+    { id:1, name:"Canon iR 2520", price:"75,000", features:"20ppm, Duplex, Network Ready, Heavy Duty Tray", img:"📠" },
+    { id:2, name:"Ricoh MP 3054", price:"90,000", features:"30ppm, Color Scanning, Smart Panel, High Res", img:"📄" },
+    { id:3, name:"Konica Minolta 455", price:"1,10,000", features:"45ppm, Enterprise Grade, High Speed Scan", img:"🏢" },
+    { id:4, name:"Kyocera TASKalfa 2553ci", price:"1,45,000", features:"25ppm Color, A3, Duplex, 7\" Touch Panel", img:"🖨️" },
+    { id:5, name:"HP LaserJet M631", price:"55,000", features:"45ppm, Network, 1GB RAM, Enterprise Security", img:"💼" }
+  ],
+  target: 0,
+  monthlyWon: 0
+};
+
+let activeLeadId = null;
+let activeWALeadId = null;
+let currentFilter = 'all';
+
+const WA_TEMPLATES = [
+  name => `Hello ${name}! 👋 This is A Z Office Automation. We have exclusive limited-time offers on our best-selling photocopier models. Get premium machines at the best prices in Bangalore! 📠 Interested to see our price list?`,
+  name => `Hi ${name}! Hope you're well! 📠 We're launching our *Zero-Down AMC Plan* — keep your machine running perfectly with zero upfront cost. Want a quick overview of how it saves money? 💰`,
+  name => `Hi ${name}! Just touching base regarding your photocopier requirement. We have excellent refurbished & new models arriving this week. Still looking? 😊 Let us know!`,
+  name => `Hi ${name}! 🆕 *New Stock Arrived!* Canon iR, Ricoh, Kyocera — all brands, all speeds. Great deals on both new and certified refurbished machines. Reply to see the full catalog! 📋`
+];
+
+// ─── INIT ────────────────────────────────────────────
+window.onload = () => {
+  const saved = localStorage.getItem('az_pro_v4');
+  if (saved) DATA = JSON.parse(saved);
+  // Set today's date in service form
+  document.getElementById('svc-date').value = today();
+  refreshAll();
+  requestNotificationPermission();
+  checkReminders();
+};
+
+function save() {
+  localStorage.setItem('az_pro_v4', JSON.stringify(DATA));
+  refreshAll();
+}
+
+function today() { return new Date().toISOString().split('T')[0]; }
+
+// ─── NAVIGATION ──────────────────────────────────────
+function showPage(pid, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pid).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+  // Hide search when switching pages
+  closeSearch();
+}
+
+// ─── MODALS ──────────────────────────────────────────
+function openModal(id) {
+  if (id === 'modal-bulk-wa') renderBulkWA();
+  document.getElementById(id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
+});
+
+// ─── TOAST ───────────────────────────────────────────
+function showToast(msg, dur = 2000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), dur);
+}
+
+// ─── LEAD SCORING ────────────────────────────────────
+function calcScore(budget, urgency) {
+  let s = 0;
+  if (budget >= 100000) s += 40; else if (budget >= 50000) s += 25; else if (budget >= 20000) s += 15; else s += 5;
+  if (urgency === 'immediate') s += 45; else if (urgency === '1week') s += 25; else s += 10;
+  if (s >= 65) return { label:'HOT', cls:'b-hot', color:'var(--hot)' };
+  if (s >= 30) return { label:'WARM', cls:'b-warm', color:'var(--warm)' };
+  return { label:'COLD', cls:'b-cold', color:'var(--cold)' };
+}
+
+function previewScore() {
+  const b = parseInt(document.getElementById('l-budget').value) || 0;
+  const u = document.getElementById('l-urgency').value;
+  const s = calcScore(b, u);
+  const el = document.getElementById('score-preview');
+  el.innerHTML = `AI Score: <strong style="color:${s.color}">${s.label}</strong>`;
+}
+
+// ─── DATE HELPERS ────────────────────────────────────
+function qd(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  document.getElementById('l-follow').value = d.toISOString().split('T')[0];
+}
+function qdu(days) {
+  const d = new Date(); d.setDate(d.getDate() + days);
+  document.getElementById('upd-follow').value = d.toISOString().split('T')[0];
+}
+
+// ─── ADD LEAD ────────────────────────────────────────
+function addLead() {
+  const name = document.getElementById('l-name').value.trim();
+  const phone = document.getElementById('l-phone').value.trim();
+  if (!name || !phone) { showToast('❗ Name & Phone required'); return; }
+  const budget = parseInt(document.getElementById('l-budget').value) || 0;
+  const urgency = document.getElementById('l-urgency').value;
+  const score = calcScore(budget, urgency);
+  const lead = {
+    id: Date.now(),
+    name, phone,
+    place: document.getElementById('l-place').value.trim(),
+    budget, urgency,
+    machine: document.getElementById('l-machine').value.trim(),
+    priority: score.label,
+    priorityCls: score.cls,
+    followupDate: document.getElementById('l-follow').value,
+    attempts: 1,
+    status: 'OPEN',
+    tags: document.getElementById('l-tags').value.split(',').map(t=>t.trim()).filter(Boolean),
+    notes: document.getElementById('l-notes').value.trim(),
+    history: [],
+    createdAt: new Date().toISOString()
+  };
+  DATA.leads.push(lead);
+  save();
+  closeModal('modal-lead');
+  // Reset form
+  ['l-name','l-phone','l-place','l-budget','l-machine','l-follow','l-tags','l-notes'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('l-urgency').value = 'immediate';
+  document.getElementById('score-preview').innerHTML = 'Predicted Score: —';
+  showToast('✅ Lead added!');
+}
+
+// ─── UPDATE LEAD ─────────────────────────────────────
+function openUpdateModal(id) {
+  activeLeadId = id;
+  const lead = DATA.leads.find(l => l.id === id);
+  document.getElementById('upd-follow').value = lead.followupDate || today();
+  document.getElementById('upd-note').value = '';
+  document.getElementById('upd-outcome').value = 'Interested';
+  document.getElementById('upd-status').value = lead.status === 'WON' ? 'WON' : lead.status === 'LOST' ? 'LOST' : 'OPEN';
+  openModal('modal-update');
+}
+
+function confirmUpdate() {
+  const lead = DATA.leads.find(l => l.id === activeLeadId);
+  const outcome = document.getElementById('upd-outcome').value;
+  const nextDate = document.getElementById('upd-follow').value;
+  const note = document.getElementById('upd-note').value;
+  const status = document.getElementById('upd-status').value;
+  if (!nextDate) { showToast('❗ Set follow-up date'); return; }
+  lead.history = lead.history || [];
+  lead.history.push({ date: today(), outcome, note });
+  lead.followupDate = nextDate;
+  lead.attempts += 1;
+  lead.lastOutcome = outcome;
+  lead.notes = note || lead.notes;
+  if (status === 'WON') {
+    lead.status = 'WON';
+    lead.priority = 'WON';
+    lead.priorityCls = 'b-won';
+    DATA.monthlyWon = (DATA.monthlyWon || 0) + lead.budget;
+  } else if (status === 'LOST') {
+    lead.status = 'LOST';
+  } else {
+    lead.status = 'OPEN';
+  }
+  save();
+  closeModal('modal-update');
+  showToast('✅ Lead updated!');
+}
+
+function deleteLead(id) {
+  if (!confirm('Remove this lead?')) return;
+  DATA.leads = DATA.leads.filter(l => l.id !== id);
+  save();
+  showToast('🗑️ Lead removed');
+}
+
+// ─── WA MODAL ────────────────────────────────────────
+function openWAModal(id) {
+  activeWALeadId = id;
+  const lead = DATA.leads.find(l => l.id === id);
+  const wrap = document.getElementById('wa-templates');
+  wrap.innerHTML = '';
+  WA_TEMPLATES.forEach((fn, i) => {
+    const labels = ['🔥 Warm Offer','💰 AMC Plan','😊 Gentle Reminder','🆕 New Arrivals'];
+    const btn = document.createElement('button');
+    btn.className = 'btn btn-update';
+    btn.style.cssText = 'width:100%;margin-bottom:8px;text-align:left;padding:12px 14px;font-size:12px;border-radius:12px';
+    btn.textContent = labels[i];
+    btn.onclick = () => {
+      document.getElementById('wa-custom').value = fn(lead.name);
+      // Highlight selected
+      wrap.querySelectorAll('button').forEach(b => b.style.background = '');
+      btn.style.background = 'rgba(14,165,233,0.2)';
+    };
+    wrap.appendChild(btn);
+  });
+  document.getElementById('wa-custom').value = WA_TEMPLATES[0](lead.name);
+  openModal('modal-wa');
+}
+
+function sendWhatsApp() {
+  const lead = DATA.leads.find(l => l.id === activeWALeadId);
+  const phone = lead.phone.replace(/\D/g,'');
+  const msg = document.getElementById('wa-custom').value;
+  window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  closeModal('modal-wa');
+}
+
+// ─── BULK WA ─────────────────────────────────────────
+function renderBulkWA() {
+  const list = document.getElementById('bulk-wa-list');
+  const activeLeads = DATA.leads.filter(l => l.status === 'OPEN');
+  if (activeLeads.length === 0) { list.innerHTML = '<p style="color:var(--muted);font-size:13px">No active leads</p>'; return; }
+  list.innerHTML = activeLeads.map(l => `
+    <div class="wa-check-row">
+      <input type="checkbox" id="bwc-${l.id}" value="${l.id}" checked>
+      <label for="bwc-${l.id}" style="flex:1;cursor:pointer;font-size:13px">
+        <strong>${l.name}</strong> <span style="color:var(--muted2);font-size:11px">${l.phone}</span>
+        <span class="badge ${l.priorityCls}" style="margin-left:6px">${l.priority}</span>
+      </label>
+    </div>
+  `).join('');
+  updateBulkPreview();
+}
+
+function updateBulkPreview() {
+  const ti = parseInt(document.getElementById('bulk-template').value);
+  document.getElementById('bulk-preview').value = WA_TEMPLATES[ti]('[Customer Name]');
+}
+
+let bulkWAQueue = [];
+let bulkWAIndex = 0;
+
+function startBulkWA() {
+  const ti = parseInt(document.getElementById('bulk-template').value);
+  const checked = [...document.querySelectorAll('#bulk-wa-list input:checked')].map(c => parseInt(c.value));
+  if (checked.length === 0) { showToast('❗ Select at least one lead'); return; }
+  bulkWAQueue = DATA.leads.filter(l => checked.includes(l.id));
+  bulkWAIndex = 0;
+  closeModal('modal-bulk-wa');
+  sendNextBulkWA(ti);
+}
+
+function sendNextBulkWA(ti) {
+  if (bulkWAIndex >= bulkWAQueue.length) { showToast(`✅ Sent to ${bulkWAQueue.length} leads!`); return; }
+  const lead = bulkWAQueue[bulkWAIndex];
+  const phone = lead.phone.replace(/\D/g,'');
+  const msg = WA_TEMPLATES[ti](lead.name);
+  window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+  bulkWAIndex++;
+  if (bulkWAIndex < bulkWAQueue.length) {
+    if (confirm(`Sent to ${lead.name}. Continue to next? (${bulkWAIndex}/${bulkWAQueue.length})`)) {
+      setTimeout(() => sendNextBulkWA(ti), 500);
+    }
+  } else {
+    showToast(`✅ All ${bulkWAQueue.length} messages sent!`);
+  }
+}
+
+// ─── SERVICE ─────────────────────────────────────────
+function addService() {
+  const cust = document.getElementById('svc-cust').value.trim();
+  const machine = document.getElementById('svc-machine').value.trim();
+  const issue = document.getElementById('svc-issue').value.trim();
+  if (!cust || !issue) { showToast('❗ Customer & Issue required'); return; }
+  DATA.services.push({
+    id: Date.now(),
+    customer: cust,
+    machine, issue,
+    date: document.getElementById('svc-date').value,
+    priority: document.getElementById('svc-priority').value,
+    done: false,
+    createdAt: new Date().toISOString()
+  });
+  save();
+  closeModal('modal-service');
+  ['svc-cust','svc-machine','svc-issue'].forEach(id => document.getElementById(id).value='');
+  showToast('✅ Service call logged!');
+}
+
+function markDone(id) {
+  const s = DATA.services.find(s => s.id === id);
+  if (s) { s.done = true; save(); showToast('✅ Marked as resolved!'); }
+}
+
+function deleteService(id) {
+  if (!confirm('Delete service call?')) return;
+  DATA.services = DATA.services.filter(s => s.id !== id);
+  save();
+}
+
+// ─── CATALOG ─────────────────────────────────────────
+function addProduct() {
+  const name = document.getElementById('p-name').value.trim();
+  if (!name) { showToast('❗ Product name required'); return; }
+  DATA.catalog.push({
+    id: Date.now(),
+    name,
+    price: document.getElementById('p-price').value.trim(),
+    features: document.getElementById('p-feat').value.trim(),
+    img: document.getElementById('p-emoji').value || '📠'
+  });
+  save();
+  closeModal('modal-add-product');
+  ['p-name','p-price','p-feat'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('p-emoji').value='📠';
+  showToast('✅ Product added!');
+}
+
+function deleteProduct(id) {
+  if (!confirm('Remove product?')) return;
+  DATA.catalog = DATA.catalog.filter(c => c.id !== id);
+  save();
+}
+
+// ─── TARGET ──────────────────────────────────────────
+function saveTarget() {
+  const val = parseInt(document.getElementById('target-input').value) || 0;
+  DATA.target = val;
+  save();
+  closeModal('modal-target');
+  showToast('🎯 Target set!');
+}
+
+// ─── FILTER ──────────────────────────────────────────
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderLeads();
+}
+
+// ─── SEARCH ──────────────────────────────────────────
+function toggleSearch() {
+  const bar = document.getElementById('search-bar');
+  bar.classList.toggle('hidden');
+  if (!bar.classList.contains('hidden')) document.getElementById('global-search').focus();
+}
+
+function closeSearch() {
+  document.getElementById('search-bar').classList.add('hidden');
+  document.getElementById('search-results').classList.add('hidden');
+  document.getElementById('global-search').value = '';
+}
+
+function handleSearch(q) {
+  const results = document.getElementById('search-results');
+  const list = document.getElementById('search-results-list');
+  if (!q.trim()) { results.classList.add('hidden'); return; }
+  results.classList.remove('hidden');
+  const matches = DATA.leads.filter(l =>
+    l.name.toLowerCase().includes(q.toLowerCase()) ||
+    l.phone.includes(q) ||
+    (l.place||'').toLowerCase().includes(q.toLowerCase()) ||
+    (l.notes||'').toLowerCase().includes(q.toLowerCase())
+  );
+  list.innerHTML = matches.length === 0
+    ? '<div class="empty"><div class="emo">🔍</div><p>No results found</p></div>'
+    : matches.map(l => leadCard(l, today())).join('');
+}
+
+// ─── QUOTE ───────────────────────────────────────────
+function calcQuoteLive() {
+  const price = parseFloat(document.getElementById('q-price').value) || 0;
+  const gst = parseFloat(document.getElementById('q-gst').value) || 0;
+  const disc = parseFloat(document.getElementById('q-discount').value) || 0;
+  const after_disc = price - disc;
+  const gst_amt = (after_disc * gst) / 100;
+  const total = after_disc + gst_amt;
+  document.getElementById('qp-base').textContent = '₹' + price.toLocaleString('en-IN');
+  document.getElementById('qp-disc').textContent = '-₹' + disc.toLocaleString('en-IN');
+  document.getElementById('qp-gst').textContent = '+₹' + gst_amt.toFixed(0);
+  document.getElementById('qp-total').textContent = '₹' + total.toFixed(0);
+}
+
+function generateQuote() {
+  const cust = document.getElementById('q-cust').value;
+  const mod = document.getElementById('q-model').value;
+  const desc = document.getElementById('q-desc').value;
+  const price = parseFloat(document.getElementById('q-price').value);
+  const gst = parseFloat(document.getElementById('q-gst').value);
+  const disc = parseFloat(document.getElementById('q-discount').value) || 0;
+  if (!cust || !mod || !price) { showToast('❗ Fill all required fields'); return; }
+  const after_disc = price - disc;
+  const gst_amt = (after_disc * gst) / 100;
+  const total = after_disc + gst_amt;
+  const qno = 'AZ-' + Date.now().toString().slice(-6);
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><title>Quotation ${qno}</title>
+  <style>
+    *{box-sizing:border-box}body{font-family:'Segoe UI',sans-serif;padding:40px;max-width:800px;margin:0 auto;color:#1a1a2e}
+    .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:30px;padding-bottom:20px;border-bottom:3px solid #0ea5e9}
+    .brand{font-size:22px;font-weight:900;color:#0ea5e9;letter-spacing:-0.5px}
+    .brand-sub{font-size:11px;color:#64748b;margin-top:4px}
+    .meta{text-align:right;font-size:12px;color:#475569}
+    .qno{font-size:16px;font-weight:700;color:#0f172a}
+    table{width:100%;border-collapse:collapse;margin:20px 0}
+    th{background:#f1f5f9;padding:14px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:#64748b}
+    td{padding:14px;border-bottom:1px solid #e2e8f0;font-size:14px}
+    .total-row td{font-weight:700;font-size:16px;background:#f8fafc;color:#0ea5e9}
+    .terms{margin-top:30px;padding:16px;background:#f8fafc;border-radius:8px;font-size:12px;color:#475569;line-height:1.8}
+    .footer{display:flex;justify-content:space-between;margin-top:60px}
+    .sign-box{border:1px solid #cbd5e1;width:180px;height:80px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#94a3b8;font-size:11px}
+    @media print{.no-print{display:none}}
+  </style></head><body>
+  <div class="header">
+    <div><div class="brand">A Z OFFICE AUTOMATION SALES</div><div class="brand-sub">📍 Bangalore, Karnataka | 📞 Premium Photocopier Sales & Service</div></div>
+    <div class="meta"><div class="qno">${qno}</div><div>Date: ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}</div><div>Valid: 15 Days</div></div>
+  </div>
+  <p><strong>To:</strong> ${cust}</p>
+  <table>
+    <thead><tr><th>#</th><th>Description</th><th>Amount (₹)</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>${mod}</strong><br><span style="color:#64748b;font-size:12px">${desc}</span></td><td>₹${price.toLocaleString('en-IN')}</td></tr>
+      ${disc > 0 ? `<tr><td></td><td>Discount</td><td style="color:#10b981">-₹${disc.toLocaleString('en-IN')}</td></tr>` : ''}
+      <tr><td></td><td>GST @${gst}%</td><td>₹${gst_amt.toFixed(2)}</td></tr>
+      <tr class="total-row"><td colspan="2">GRAND TOTAL</td><td>₹${total.toFixed(2)}</td></tr>
+    </tbody>
+  </table>
+  <div class="terms"><strong>Terms & Conditions:</strong><br>
+  • Payment: 50% Advance | 50% on Delivery & Installation<br>
+  • Warranty: As per manufacturer terms<br>
+  • Delivery: Within 3-5 working days after payment confirmation<br>
+  • This quotation is valid for 15 days from the date above</div>
+  <div class="footer">
+    <div><br><div class="sign-box">Customer Signature</div></div>
+    <div style="text-align:right"><br><div class="sign-box">Authorized Sign & Stamp</div></div>
+  </div>
+  <div class="no-print" style="margin-top:30px;text-align:center"><button onclick="window.print()" style="padding:12px 28px;background:#0ea5e9;color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;font-weight:700">🖨️ Print / Save PDF</button></div>
+  </body></html>`);
+  win.document.close();
+}
+
+function generateWhatsAppQuote() {
+  const cust = document.getElementById('q-cust').value;
+  const mod = document.getElementById('q-model').value;
+  const price = parseFloat(document.getElementById('q-price').value);
+  const gst = parseFloat(document.getElementById('q-gst').value);
+  const disc = parseFloat(document.getElementById('q-discount').value) || 0;
+  if (!cust || !mod || !price) { showToast('❗ Fill all fields'); return; }
+  const after_disc = price - disc;
+  const total = after_disc + (after_disc * gst / 100);
+  const msg = `📋 *QUOTATION – A Z Office Automation*\n\n👤 Customer: ${cust}\n📠 Machine: ${mod}\n\n💰 Price: ₹${price.toLocaleString('en-IN')}\n${disc>0?`🏷️ Discount: -₹${disc.toLocaleString('en-IN')}\n`:''}📊 GST @${gst}%: ₹${(after_disc*gst/100).toFixed(0)}\n\n✅ *Total: ₹${total.toFixed(0)}*\n\nTerms: 50% advance | 15-day validity\n\nA Z Office Automation, Bangalore 📞`;
+  const lead = DATA.leads.find(l => l.name === cust);
+  if (lead) {
+    const phone = lead.phone.replace(/\D/g,'');
+    window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+  } else {
+    navigator.clipboard.writeText(msg).then(() => showToast('📋 Quote copied to clipboard!'));
+  }
+}
+
+// ─── EXPORT ──────────────────────────────────────────
+function exportCSV() {
+  const headers = ['Name','Phone','Location','Budget','Priority','Machine','Status','Follow-up Date','Attempts','Last Outcome','Notes','Created'];
+  const rows = DATA.leads.map(l => [
+    l.name, l.phone, l.place||'', l.budget, l.priority, l.machine||'',
+    l.status||'OPEN', l.followupDate||'', l.attempts, l.lastOutcome||'', 
+    (l.notes||'').replace(/,/g,';'), l.createdAt ? l.createdAt.split('T')[0] : ''
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `AZ_Leads_${today()}.csv`;
+  a.click();
+  showToast('📊 CSV exported!');
+}
+
+function exportLeadsText() {
+  const lines = DATA.leads.map((l,i) =>
+    `${i+1}. ${l.name} | ${l.phone} | ${l.priority} | ₹${l.budget} | ${l.followupDate||'No date'} | ${l.notes||''}`
+  ).join('\n');
+  const report = `A Z OFFICE AUTOMATION — LEADS REPORT\nDate: ${today()}\nTotal Leads: ${DATA.leads.length}\n\n${lines}`;
+  navigator.clipboard.writeText(report).then(() => showToast('📋 Report copied!'));
+}
+
+function backupData() {
+  const blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `AZ_Backup_${today()}.json`;
+  a.click();
+  showToast('💾 Backup saved!');
+}
+
+// ─── REMINDERS ───────────────────────────────────────
+function requestNotificationPermission() {
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission();
+  }
+}
+
+function checkReminders() {
+  const t = today();
+  const overdue = DATA.leads.filter(l => l.status === 'OPEN' && l.followupDate && l.followupDate <= t);
+  if (overdue.length > 0 && 'Notification' in window && Notification.permission === 'granted') {
+    new Notification('A Z Office Automation', {
+      body: `⚠️ ${overdue.length} lead(s) due for follow-up today!`,
+      icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">📠</text></svg>'
+    });
+  }
+}
+
+// ─── RENDER FUNCTIONS ────────────────────────────────
+function refreshAll() {
+  renderDashboard();
+  renderLeads();
+  renderService();
+  renderCatalog();
+  renderAnalytics();
+  populateQuoteDropdown();
+}
+
+function renderDashboard() {
+  const t = today();
+  const open = DATA.leads.filter(l => l.status === 'OPEN');
+  const hot = open.filter(l => l.priority === 'HOT');
+  const won = DATA.leads.filter(l => l.status === 'WON');
+  const todayLeads = open.filter(l => l.followupDate === t);
+  const overdue = open.filter(l => l.followupDate && l.followupDate < t);
+  const pipelineVal = open.reduce((s,l) => s + (l.budget||0), 0);
+
+  document.getElementById('s-total').textContent = open.length;
+  document.getElementById('s-hot').textContent = hot.length;
+  document.getElementById('s-won').textContent = won.length;
+  document.getElementById('s-today').textContent = todayLeads.length;
+  document.getElementById('s-overdue').textContent = overdue.length;
+  document.getElementById('s-value').textContent = '₹' + (pipelineVal/1000).toFixed(0) + 'K';
+
+  // Target
+  const wonAmt = DATA.monthlyWon || 0;
+  const target = DATA.target || 0;
+  const pct = target > 0 ? Math.min(100, (wonAmt / target) * 100) : 0;
+  document.getElementById('target-fill').style.width = pct + '%';
+  document.getElementById('target-won-amt').textContent = '₹' + wonAmt.toLocaleString('en-IN') + ' Won';
+  document.getElementById('target-pct').textContent = pct.toFixed(0) + '%';
+  document.getElementById('target-goal').textContent = 'Goal: ₹' + target.toLocaleString('en-IN');
+
+  // Agenda
+  const agendaEl = document.getElementById('agenda-list');
+  const countEl = document.getElementById('agenda-count');
+  countEl.textContent = todayLeads.length > 0 ? `${todayLeads.length} due` : '';
+  if (todayLeads.length === 0) {
+    agendaEl.innerHTML = '<div class="empty"><div class="emo">🎉</div><p>All clear for today!</p></div>';
+  } else {
+    agendaEl.innerHTML = todayLeads.map(l => `
+      <div class="lead-item" style="border-left-color:var(--accent)">
+        <div class="li-head"><div class="li-name">${l.name}</div><span class="badge ${l.priorityCls}">${l.priority}</span></div>
+        <div class="li-detail">📞 ${l.phone} | Attempt #${l.attempts}</div>
+        <div class="li-actions">
+          <a href="tel:${l.phone}" class="btn btn-call" style="text-decoration:none">📞 Call</a>
+          <button class="btn btn-wa" onclick="openWAModal(${l.id})">💬 WhatsApp</button>
+          <button class="btn btn-update" onclick="openUpdateModal(${l.id})">📝 Update</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Overdue
+  const overdueTitle = document.getElementById('overdue-title');
+  const overdueEl = document.getElementById('overdue-list');
+  if (overdue.length > 0) {
+    overdueTitle.textContent = `⚠️ Overdue (${overdue.length})`;
+    overdueEl.innerHTML = overdue.slice(0,3).map(l => `
+      <div class="lead-item overdue">
+        <div class="li-head"><div class="li-name">${l.name}</div><span class="badge ${l.priorityCls}">${l.priority}</span></div>
+        <div class="li-detail">📞 ${l.phone} | 📅 Was due: ${l.followupDate}</div>
+        <div class="li-actions">
+          <button class="btn btn-update" onclick="openUpdateModal(${l.id})">📝 Update Now</button>
+          <button class="btn btn-wa" onclick="openWAModal(${l.id})">💬 WA</button>
+        </div>
+      </div>
+    `).join('');
+  } else {
+    overdueTitle.textContent = '';
+    overdueEl.innerHTML = '';
+  }
+}
+
+function leadCard(l, t) {
+  const isOverdue = l.status === 'OPEN' && l.followupDate && l.followupDate < t;
+  const isHotOverdue = isOverdue && l.priority === 'HOT';
+  const cls = l.status === 'WON' ? 'won' : l.status === 'LOST' ? 'lost' : (isHotOverdue ? 'hot-overdue' : (isOverdue ? 'overdue' : ''));
+  const tags = (l.tags||[]).map(t => `<span class="tag">${t}</span>`).join('');
+  return `
+    <div class="lead-item ${cls}">
+      <div class="li-head">
+        <div>
+          <div class="li-name">${l.name}</div>
+          <div style="font-size:11px;color:var(--muted2)">${l.place||''} ${l.machine ? '· '+l.machine : ''}</div>
+        </div>
+        <span class="badge ${l.priorityCls}">${l.priority}</span>
+      </div>
+      <div class="li-detail">
+        ${tags ? tags + '<br>' : ''}
+        📞 ${l.phone} ${l.budget ? '| 💰 ₹'+l.budget.toLocaleString('en-IN') : ''}<br>
+        📅 ${l.followupDate||'No date'} ${isOverdue ? '<strong style="color:var(--danger)"> OVERDUE</strong>' : ''}
+        ${l.notes ? '<br>📝 ' + l.notes : ''}
+      </div>
+      <div class="li-actions">
+        <a href="tel:${l.phone}" class="btn btn-call" style="text-decoration:none">📞</a>
+        <button class="btn btn-wa" onclick="openWAModal(${l.id})">💬</button>
+        <button class="btn btn-update" onclick="openUpdateModal(${l.id})">✏️ Update</button>
+        ${l.status !== 'WON' ? `<button class="btn btn-won" onclick="quickWon(${l.id})">✅ Won</button>` : ''}
+        <button class="btn btn-del" onclick="deleteLead(${l.id})">🗑️</button>
+      </div>
+    </div>
+  `;
+}
+
+function quickWon(id) {
+  const lead = DATA.leads.find(l => l.id === id);
+  lead.status = 'WON';
+  lead.priority = 'WON';
+  lead.priorityCls = 'b-won';
+  DATA.monthlyWon = (DATA.monthlyWon || 0) + (lead.budget || 0);
+  save();
+  showToast('🎉 Marked as WON!');
+}
+
+function renderLeads() {
+  const list = document.getElementById('leads-list');
+  const t = today();
+  let leads = [...DATA.leads];
+
+  if (currentFilter === 'HOT') leads = leads.filter(l => l.priority === 'HOT' && l.status === 'OPEN');
+  else if (currentFilter === 'WARM') leads = leads.filter(l => l.priority === 'WARM' && l.status === 'OPEN');
+  else if (currentFilter === 'COLD') leads = leads.filter(l => l.priority === 'COLD' && l.status === 'OPEN');
+  else if (currentFilter === 'WON') leads = leads.filter(l => l.status === 'WON');
+  else if (currentFilter === 'overdue') leads = leads.filter(l => l.status === 'OPEN' && l.followupDate && l.followupDate < t);
+  else leads = leads.filter(l => l.status !== 'LOST' || true); // show all
+
+  leads.sort((a,b) => {
+    if (a.followupDate && b.followupDate) return a.followupDate.localeCompare(b.followupDate);
+    return 0;
+  });
+
+  if (leads.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="emo">📭</div><p>No leads here.<br>Tap + to add one!</p></div>';
+    return;
+  }
+  list.innerHTML = leads.map(l => leadCard(l, t)).join('');
+}
+
+function renderService() {
+  const list = document.getElementById('service-list');
+  const t = today();
+  const open = DATA.services.filter(s => !s.done);
+  const done = DATA.services.filter(s => s.done);
+  const todaySvc = DATA.services.filter(s => s.date === t);
+
+  document.getElementById('svc-open').textContent = open.length;
+  document.getElementById('svc-done').textContent = done.length;
+  document.getElementById('svc-today').textContent = todaySvc.length;
+
+  if (DATA.services.length === 0) {
+    list.innerHTML = '<div class="empty"><div class="emo">🔧</div><p>No service calls yet.</p></div>';
+    return;
+  }
+
+  const sorted = [...DATA.services].sort((a,b) => {
+    if (a.done !== b.done) return a.done ? 1 : -1;
+    return (b.date||'').localeCompare(a.date||'');
+  });
+
+  const prioColor = {urgent:'var(--danger)',normal:'var(--warm)',low:'var(--muted)'};
+  list.innerHTML = sorted.map(s => `
+    <div class="svc-item ${s.done?'done':''}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
+        <div>
+          <div style="font-weight:700;font-size:14px">${s.customer}</div>
+          <div style="font-size:11px;color:var(--muted2)">${s.machine||'Unknown machine'}</div>
+        </div>
+        <span style="font-size:10px;padding:3px 8px;border-radius:20px;background:rgba(0,0,0,0.3);color:${prioColor[s.priority]||'var(--muted2)'}">
+          ${s.priority?.toUpperCase()||'NORMAL'}
+        </span>
+      </div>
+      <div style="font-size:13px;color:var(--muted2);margin-bottom:8px">🔧 ${s.issue} · 📅 ${s.date||'No date'}</div>
+      ${!s.done ? `
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-call" style="flex:1" onclick="markDone(${s.id})">✅ Mark Resolved</button>
+          <button class="btn btn-del" onclick="deleteService(${s.id})">🗑️</button>
+        </div>
+      ` : `<div style="font-size:11px;color:var(--success)">✅ Resolved</div>`}
+    </div>
+  `).join('');
+}
+
+function renderCatalog() {
+  const list = document.getElementById('catalog-list');
+  list.innerHTML = DATA.catalog.map(c => `
+    <div class="cat-item">
+      <div class="cat-emoji">${c.img}</div>
+      <div class="cat-info">
+        <div class="cat-name">${c.name}</div>
+        <div class="cat-feat">${c.features}</div>
+        <div class="cat-price">₹ ${c.price}</div>
+      </div>
+      <button class="btn btn-del" style="padding:8px 10px;align-self:center" onclick="deleteProduct(${c.id})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+function populateQuoteDropdown() {
+  const sel = document.getElementById('q-cust');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">Select Customer</option>';
+  DATA.leads.forEach(l => sel.innerHTML += `<option value="${l.name}"${l.name===cur?' selected':''}>${l.name} – ${l.phone}</option>`);
+}
+
+function renderAnalytics() {
+  const all = DATA.leads;
+  const open = all.filter(l => l.status !== 'LOST');
+  const won = all.filter(l => l.status === 'WON');
+  const conv = all.length > 0 ? ((won.length / all.length) * 100).toFixed(0) : 0;
+  const avgDeal = won.length > 0 ? won.reduce((s,l)=>s+(l.budget||0),0)/won.length : 0;
+
+  document.getElementById('an-pipeline').textContent = open.length;
+  document.getElementById('an-won').textContent = won.length;
+  document.getElementById('an-conversion').textContent = conv + '%';
+  document.getElementById('an-avg').textContent = avgDeal > 0 ? '₹'+Math.round(avgDeal/1000)+'K' : '₹0';
+
+  // Priority chart
+  const hot = all.filter(l=>l.priority==='HOT').length;
+  const warm = all.filter(l=>l.priority==='WARM').length;
+  const cold = all.filter(l=>l.priority==='COLD').length;
+  const total = all.length || 1;
+  document.getElementById('priority-chart').innerHTML = [
+    {label:'HOT 🔴', val:hot, color:'var(--hot)'},
+    {label:'WARM 🟡', val:warm, color:'var(--warm)'},
+    {label:'COLD ⚪', val:cold, color:'var(--muted)'},
+    {label:'WON ✅', val:won.length, color:'var(--won)'}
+  ].map(item => `
+    <div class="chart-bar-wrap">
+      <div class="chart-bar-label"><span>${item.label}</span><span>${item.val}</span></div>
+      <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${(item.val/total*100).toFixed(0)}%;background:${item.color}"></div></div>
+    </div>
+  `).join('');
+
+  // Location chart
+  const locs = {};
+  all.forEach(l => { if (l.place) { locs[l.place] = (locs[l.place]||0)+1; }});
+  const sortedLocs = Object.entries(locs).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const maxLoc = sortedLocs[0]?.[1] || 1;
+  document.getElementById('location-chart').innerHTML = sortedLocs.length === 0
+    ? '<p style="color:var(--muted);font-size:13px">No location data yet</p>'
+    : sortedLocs.map(([loc,cnt]) => `
+        <div class="chart-bar-wrap">
+          <div class="chart-bar-label"><span>📍 ${loc}</span><span>${cnt} leads</span></div>
+          <div class="chart-bar-bg"><div class="chart-bar-fill" style="width:${(cnt/maxLoc*100).toFixed(0)}%;background:linear-gradient(90deg,var(--accent),var(--success))"></div></div>
+        </div>
+      `).join('');
+}
+
+// ─── SERVICE WORKER (PWA) ────────────────────────────
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'az-pro-v4';
+    const ASSETS = ['/'];
+    self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); });
+    self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request))); });
+    self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))); });
+  `;
+  const swBlob = new Blob([swCode], {type:'text/javascript'});
+  const swUrl = URL.createObjectURL(swBlob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+
+// Initial render
+refreshAll();
+</script>
+</body>
+</html>
